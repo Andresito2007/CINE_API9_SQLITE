@@ -5,13 +5,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Api_Cine9.Data;
 
-// EL DBCONTEXT REPRESENTA LA CONEXION CON LA BASE DE DATOS
+//  DBCONTEXT 
 
 // HEREDA DE IDENTITYDBCONTEXT Y TRAE LOS 7 TABLAS CON LOS ROLES Y USERS
 public class AppDbContext(DbContextOptions<AppDbContext> opciones) : IdentityDbContext<IdentityUser>(opciones)
 {
 
-    // CADA DBSET ES UNA TABLA DENTRO DE NUESTRA BD
     public DbSet<Cliente> Clientes => Set<Cliente>();
     public DbSet<Pelicula> Peliculas => Set<Pelicula>();
     public DbSet<Ticket> Tickets => Set<Ticket>();
@@ -31,7 +30,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> opciones) : IdentityDbC
 
             entidad.Property(c => c.Email).HasMaxLength(100).IsRequired();
 
-            // EL CAMPO TELEFONO ES OPCIONAL POR LO TRABAJADO CON 1ERA MIGRACION
             entidad.Property(c => c.Telefono).HasMaxLength(15);
 
             entidad.HasData(
